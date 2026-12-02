@@ -162,8 +162,9 @@ export const ProviderDetails = () => {
                   <th className="p-3 border border-amber-700">CPF ou CNPJ</th>
                   <th className="p-3 border border-amber-700">Telefone</th>
                   <th className="p-3 border border-amber-700">Data de cadastro</th>
-                  <th className="p-3 border border-amber-700 text-center">DIDs</th>
+                  <th className="p-3 border border-amber-700 text-center">Total de DIDs</th>
                   <th className="p-3 border border-amber-700 text-center">Total de canais</th>
+                  <th className="p-3 border border-amber-700 text-center">Dids</th>
                 </tr>
               </thead>
               <tbody>
@@ -184,6 +185,11 @@ export const ProviderDetails = () => {
                         <td className="p-3 border border-amber-700">{dateFomart(c.dataCadastro)}</td>
                         <td className="p-3 border border-amber-700 text-center">{totalDids}</td>
                         <td className="p-3 border border-amber-700 text-center">{totalCanais}</td>
+                        <td className="p-3 border border-amber-700 text-center">
+                          {c.dids.map((d) => (
+                            <p>{d.dids}</p>
+                          ))}
+                        </td>
                       </tr>
                     );
                   })
