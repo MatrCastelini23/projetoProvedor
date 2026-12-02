@@ -1,5 +1,16 @@
 
 ## Changelog
+- **fix** (2026-12-02 · a3b037c): console.log retirado
+
+  <details>
+  <summary>Arquivos alterados</summary>
+
+  ```
+  frontend/src/pages/Providers/index.tsx | 1 -
+   1 file changed, 1 deletion(-)
+  ```
+
+  </details>
 - **dev** (2026-12-02 · 573559c): exportação em csv dos DIDs do cliente
 
   <details>
