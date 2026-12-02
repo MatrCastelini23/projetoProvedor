@@ -1,5 +1,20 @@
 
 ## Changelog
+- **dev** (2026-12-02 · 573559c): exportação em csv dos DIDs do cliente
+
+  <details>
+  <summary>Arquivos alterados</summary>
+
+  ```
+  frontend/package-lock.json                         | 58 ++++++++++++++-
+   frontend/package.json                              |  3 +
+   .../src/pages/Providers/ProviderDetails/index.tsx  | 53 +++++++++++---
+   package-lock.json                                  | 84 ++++++++++++++++++++++
+   package.json                                       |  9 +++
+   5 files changed, 198 insertions(+), 9 deletions(-)
+  ```
+
+  </details>
 - **feature** (2026-10-17 · 1f76a2c): Versionamento de API aplicado as rotas já existentes #8
 
   <details>
