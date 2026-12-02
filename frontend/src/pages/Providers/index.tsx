@@ -10,7 +10,6 @@ import { MessageNull } from "../../components/ui/Message/MessageNull";
 export const Provedores = () => {
   const { providers, loading, error } = useFetchProviders();
   const navigate = useNavigate();
-  console.log(providers)
   if (loading) return (
     <Spinner />
   )
