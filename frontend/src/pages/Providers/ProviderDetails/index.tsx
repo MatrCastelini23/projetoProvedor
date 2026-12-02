@@ -9,6 +9,18 @@ import { MessageNull } from "../../../components/ui/Message/MessageNull";
 import { dateFomart } from "../../../utils/dateFormat";
 import { totaisDoClienteFinal } from "../../../utils/DidsCanais";
 import { formatMoney } from "../../../utils/formatMoney";
+import { CSVLink } from 'react-csv';
+
+const csvHeaders = [
+  { label: "Nome do cliente", key: "razaosocial" },
+  { label: "CPF ou CNPJ", key: "cnpjCpf" },
+  { label: "Telefone", key: "phone" },
+  { label: "Data de cadastro", key: "dataCadastro" },
+  { label: "Total de DIDs", key: "totalDids" },
+  { label: "Total de canais", key: "totalCanais" },
+  { label: "Dids", key: "dids" },
+];
+
 
 export const ProviderDetails = () => {
   const navigate = useNavigate();
@@ -24,6 +36,23 @@ export const ProviderDetails = () => {
       };
     }, { dids: 0, canais: 0 },
   );
+
+  const clients = provider?.clients ?? [];
+
+  const csvData = clients.map((c) => {
+    const { totalDids, totalCanais } = totaisDoClienteFinal(c.dids);
+
+    return {
+      razaosocial: c.razaosocial,
+      cnpjCpf: c.cnpjCpf,
+      phone: c.phone,
+      dataCadastro: dateFomart(c.dataCadastro),
+      totalDids,
+      totalCanais,
+      // Junta o array de DIDs em uma única célula separada por vírgula (ou " | ")
+      dids: c.dids.map((d) => d.dids).join(", "),
+    };
+  });
 
   if (loading) return (
     <Spinner />
@@ -153,18 +182,26 @@ export const ProviderDetails = () => {
             >
               Cadastrar novo Cliente
             </button>
+            {provider.clients.length > 0 && (
+              <CSVLink
+                data={csvData}
+                headers={csvHeaders}
+                filename={`clientes-${provider.razaosocial || "provedor"}.csv`}
+                separator=";"
+                className="inline-block mb-4 px-4 py-2 bg-amber-700 text-white rounded-full hover:bg-amber-800"
+              >
+                Exportar CSV
+              </CSVLink>
+            )}
+
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse border-2 border-amber-700">
               <thead className="bg-blue-950 text-white uppercase text-xs">
                 <tr>
-                  <th className="p-3 border border-amber-700">Nome do cliente</th>
-                  <th className="p-3 border border-amber-700">CPF ou CNPJ</th>
-                  <th className="p-3 border border-amber-700">Telefone</th>
-                  <th className="p-3 border border-amber-700">Data de cadastro</th>
-                  <th className="p-3 border border-amber-700 text-center">Total de DIDs</th>
-                  <th className="p-3 border border-amber-700 text-center">Total de canais</th>
-                  <th className="p-3 border border-amber-700 text-center">Dids</th>
+                  {csvHeaders.map((h) => (
+                    <th className="p-3 border border-amber-700" key={h.key}>{h.label}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -187,7 +224,7 @@ export const ProviderDetails = () => {
                         <td className="p-3 border border-amber-700 text-center">{totalCanais}</td>
                         <td className="p-3 border border-amber-700 text-center">
                           {c.dids.map((d) => (
-                            <p>{d.dids}</p>
+                            <p key={d.id}>{d.dids}</p>
                           ))}
                         </td>
                       </tr>
